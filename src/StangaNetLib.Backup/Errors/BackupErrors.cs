@@ -25,6 +25,9 @@ internal static class BackupErrors
     internal static Error ChecksumMismatch(string partId)
         => Error.Validation("Checksum", $"Checksum mismatch for backup part '{partId}'.");
 
+    internal static Error DuplicatePartId(string partId)
+        => Error.Validation("Part", $"Exporter returned more than one part with id '{partId}'.");
+
     internal static Error MissingPart(string partId)
         => Error.Validation("Part", $"Missing archive part '{partId}'.");
 

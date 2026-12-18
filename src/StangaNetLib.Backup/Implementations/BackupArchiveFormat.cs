@@ -37,14 +37,17 @@ internal static class BackupArchiveFormat
 
         using (var archive = new ZipArchive(zipStream, ZipArchiveMode.Create, leaveOpen: true))
         {
-            foreach (var part in parts)
+            for (var index = 0; index < parts.Count; index++)
             {
+                var part = parts[index];
                 cancellationToken.ThrowIfCancellationRequested();
                 await using var buffer = new MemoryStream();
                 await part.Content.CopyToAsync(buffer, cancellationToken).ConfigureAwait(false);
                 var bytes = buffer.ToArray();
                 var checksum = part.Checksum ?? ComputeSha256Hex(bytes);
-                var entryPath = PartsPrefix + SanitizeId(part.Id);
+                // The ordinal prefix keeps entry names unique even when distinct ids sanitize to the
+                // same string (e.g. "a/b" and "a_b"). Readers resolve parts via the manifest Path.
+                var entryPath = $"{PartsPrefix}{index:D4}-{SanitizeId(part.Id)}";
 
                 var entry = archive.CreateEntry(entryPath, CompressionLevel.Optimal);
                 await using (var entryStream = entry.Open())

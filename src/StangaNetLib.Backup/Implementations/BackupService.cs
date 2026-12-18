@@ -48,6 +48,12 @@ public sealed class BackupService : IBackupService
         if (export.IsFailure)
             return Result.Failure(BackupErrors.ExportFailed(export.Error.Description));
 
+        var duplicateId = export.Value!
+            .GroupBy(p => p.Id, StringComparer.Ordinal)
+            .FirstOrDefault(g => g.Count() > 1)?.Key;
+        if (duplicateId is not null)
+            return Result.Failure(BackupErrors.DuplicatePartId(duplicateId));
+
         var (zipBytes, _) = await BackupArchiveFormat
             .BuildZipAsync(product, export.Value!, cancellationToken)
             .ConfigureAwait(false);
