@@ -2,7 +2,7 @@
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Backup/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Backup/actions/workflows/main.yml)
 ![NuGet](https://img.shields.io/badge/nuget-1.0.1-blue)
-![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 Create, verify, and restore **encrypted portable backups** for self-hosted apps. Archives are SNEN-encrypted ZIP files with a versioned manifest validated by [`StangaNetLib.SchemaRegistry`](https://github.com/StangaNet/StangaNetLib.SchemaRegistry).
 
@@ -36,6 +36,15 @@ await backups.RestoreBackupAsync("instance.snbak", passphrase); // destructive â
 |---|---|
 | EncryptedStorage | Runtime encrypted blobs for the live app |
 | Backup | Portable snapshot of an instance (export/import hooks) |
+
+## Supported frameworks
+
+| Package version | Target frameworks | Status |
+|---|---|---|
+| 2.x | `net10.0`, `net11.0` | Active |
+| 1.x (last: 1.0.1) | `net8.0`, `net9.0`, `net10.0` | Deprecated â€” no further updates, including security fixes |
+
+.NET 8 and .NET 9 reached end of support on November 10, 2026. Projects that still target them can keep using `StangaNetLib.Backup` 1.0.1; every new release targets .NET 10 and .NET 11 only.
 
 ## License
 
