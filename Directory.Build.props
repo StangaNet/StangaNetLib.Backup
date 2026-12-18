@@ -17,11 +17,15 @@
     <LangVersion>latest</LangVersion>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591 stays as error via TreatWarningsAsErrors — public API must be documented. -->
     <NoWarn>$(NoWarn);NU1903</NoWarn>
   </PropertyGroup>
 
+  <!-- Test assemblies are not a public API surface -->
   <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <IsPackable>false</IsPackable>
+    <!-- FluentAssertions 8.12+ writes .agents/skills/ at the repo root on build; keep the repo clean. -->
+    <FluentAssertionsSkill>false</FluentAssertionsSkill>
   </PropertyGroup>
 </Project>
