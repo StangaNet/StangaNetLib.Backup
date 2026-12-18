@@ -1,7 +1,7 @@
 # StangaNetLib.Backup
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Backup/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Backup/actions/workflows/main.yml)
-![NuGet](https://img.shields.io/badge/nuget-1.0.0-blue)
+![NuGet](https://img.shields.io/badge/nuget-1.0.1-blue)
 ![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)
 
 Create, verify, and restore **encrypted portable backups** for self-hosted apps. Archives are SNEN-encrypted ZIP files with a versioned manifest validated by [`StangaNetLib.SchemaRegistry`](https://github.com/StangaNet/StangaNetLib.SchemaRegistry).
