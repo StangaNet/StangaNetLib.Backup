@@ -3,9 +3,9 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="StangaNetLib.Core" Version="1.0.1" />
-    <PackageVersion Include="StangaNetLib.Cryptography" Version="1.1.1" />
-    <PackageVersion Include="StangaNetLib.SchemaRegistry" Version="1.1.1" />
+    <PackageVersion Include="StangaNetLib.Core" Version="2.0.0" />
+    <PackageVersion Include="StangaNetLib.Cryptography" Version="2.0.0" />
+    <PackageVersion Include="StangaNetLib.SchemaRegistry" Version="2.0.0" />
     <PackageVersion Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
     <PackageVersion Include="Microsoft.Extensions.Options" Version="10.0.16" />
